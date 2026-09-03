@@ -88,30 +88,124 @@
          opacity: 1;
          }
          }
-   .modal-ann {
-			position: fixed; /* Ensures wrapping only around the image */
-    top: 50%; /* Position from the top of the page */
-    left: 50%; /* Center horizontally */
-    transform: translate(-50%, -50%); /* Center both vertically and horizontally */
-    z-index: 1000;
-    background: none; /* No background for parent */
-    width: fit-content; /* Parent adjusts to child's width */
-    height: fit-content; /* Parent adjusts to child's height */
-    border-radius: 8px;
-      }
+    /* Conference Modal Popup Styles */
+    .modal-ann {
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       z-index: 99999;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+    }
+    .modal-ann-backdrop {
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: rgba(15, 23, 42, 0.78);
+       backdrop-filter: blur(4px);
+    }
+    .modal-ann-dialog {
+       position: relative;
+       z-index: 2;
+       width: 92%;
+       max-width: 440px;
+       background: #ffffff;
+       border-radius: 16px;
+       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+       overflow: hidden;
+       animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+       border: 3px solid #f48220;
+    }
+    @keyframes modalPopIn {
+       0% { opacity: 0; transform: scale(0.88) translateY(20px); }
+       100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-ann-close {
+       position: absolute;
+       top: 10px;
+       right: 12px;
+       width: 34px;
+       height: 34px;
+       background: rgba(15, 23, 42, 0.8);
+       color: #ffffff;
+       border: 2px solid #ffffff;
+       border-radius: 50%;
+       font-size: 22px;
+       line-height: 28px;
+       text-align: center;
+       cursor: pointer;
+       z-index: 10;
+       transition: all 0.2s ease;
+       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .modal-ann-close:hover {
+       background: #ef4444;
+       transform: scale(1.1);
+    }
+    .modal-ann-body {
+       position: relative;
+    }
+    .modal-ann-body img {
+       width: 100%;
+       height: auto;
+       max-height: 65vh;
+       object-fit: cover;
+       display: block;
+       cursor: pointer;
+       transition: transform 0.3s ease;
+    }
+    .modal-ann-body img:hover {
+       filter: brightness(0.97);
+    }
+    .modal-ann-footer {
+       padding: 12px 16px;
+       background: linear-gradient(135deg, #073562, #0a4d8c);
+       text-align: center;
+    }
+    .modal-ann-btn {
+       display: block;
+       width: 100%;
+       padding: 11px 18px;
+       background: linear-gradient(135deg, #f48220, #e06d0a);
+       color: #ffffff !important;
+       text-decoration: none;
+       font-weight: 700;
+       font-size: 14px;
+       border-radius: 8px;
+       box-shadow: 0 4px 12px rgba(244, 130, 32, 0.4);
+       transition: all 0.2s ease;
+       text-transform: uppercase;
+       letter-spacing: 0.5px;
+    }
+    .modal-ann-btn:hover {
+       background: #e06d0a;
+       transform: translateY(-2px);
+       color: #ffffff !important;
+    }
 
-      .modal-content {
-         position: relative; /* Positions content within the modal */
-         padding: 0; /* No extra space around the image */
-      }
-      .modal-content img {
-         display: block;
-         width: auto; /* Keep original image dimensions */
-         max-width: 100%; /* Adjust for responsive layout */
-         height: auto; /* Maintain aspect ratio */
-         border-radius: 8px;
-         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Optional shadow for style */
-      }
+    /* Fix Header Navbar Spacing to prevent line wrapping */
+    header .header-body .edu-navbar .edu-nav .nav li {
+       margin-left: 15px !important;
+    }
+    header .header-body .edu-navbar .edu-nav .nav li a {
+       font-size: 13px !important;
+       padding: 14px 0 !important;
+       letter-spacing: 0.2px;
+       white-space: nowrap;
+    }
+    @media (min-width: 1200px) {
+       header .header-body .edu-navbar .edu-nav .nav li {
+          margin-left: 20px !important;
+       }
+       header .header-body .edu-navbar .edu-nav .nav li a {
+          font-size: 13.5px !important;
+       }
+    }
       @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(7, 255, 48, 0.6); }
   70% { box-shadow: 0 0 0 10px rgba(24, 152, 184, 0); }
@@ -200,13 +294,13 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
       
       <div class="topbar" id="id_topbar">
          <div class="container" style="color:black;">
-            <!--<span style="font-weight:900;">
-               <marquee class="marq" direction = "left" loop="" onmouseover="this.stop();" onmouseout="this.start();">
-                  <a href="./files/MPT_Admission_2026.pdf" target="_blank" >Admission Info MPT 26-27</a> 
-                 <a href="./files/MPT_Application_Form_2023-24.pdf" target="_blank" >Application Form for MPT 2023-24</a>
+            <span style="font-weight:900;">
+               <marquee class="marq" direction="left" loop="" onmouseover="this.stop();" onmouseout="this.start();">
+                  <a href="conphycs.html" style="color:#d97706; font-size:14px; font-weight:700;"><i class="fa fa-star"></i> 17th GUJSTATE CONPHYCS 2026 State-Level Physiotherapy Conference (27th & 28th Nov 2026) – Register Now!</a> &nbsp;|&nbsp; 
+                  <a href="conphycs.html#SCIENTIFIC" style="color:#0a4d8c; font-size:14px; font-weight:600;"><i class="fa fa-file-text-o"></i> Call for Abstracts Open (Deadline: 10th Oct 2026)</a> &nbsp;|&nbsp;
+                  <a href="files/conphycs/17th-GUJSTATE-CONPHYCS-2026-BROCHURE.pdf" target="_blank" style="color:#16a34a; font-size:14px; font-weight:600;"><i class="fa fa-download"></i> Download Conference Brochure</a>
                </marquee>
-               <a href="https://brics-agac2020.charusat.ac.in/" target="_blank">Fourth Symposium of the BRICS</a> <a href="/documents/AICTE Sponsored six days online STTP on Advances in Construction and Project Management.pdf" target="_blank">M. S. Patel Department of Civil Engineering is going to organise AICTE sponsored Six Days Online STTP on "Advances in Construction and Project management"</a> | <a href="https://charusat.ac.in/pgdcs" target="_blank">"POST GRADUATE DIPLOMA IN CYBER SECURITY" tentative starting from Dec. 2020 (For minimum 15 students)</a> | <a href="/images/news/M.Tech_M.Pharm_Admission2020_VQ.jpg" target="_blank">MTech/MPharm VQ 2020 Admission</a> | <a href="/careers.php" target="_blank">Recruitment Advertisement for Principal for Indukaka Ipcowala Institute of Management (IIIM)</a> | <a href="http://117.239.83.200:912/StudentApp/" target="_blank">Registration link for 10th Convocation CHARUSAT</a> | <a href="https://forms.gle/9UfQdAbL7aNEq3LQA" target="_blank">Reporting Form for B. Tech. Admission 2020 (Allotted Through ACPC)</a> | <a href="https://www.formlets.com/forms/I9MA7ElCGxkfVklh/" target="_blank">Registration link for PHD Scholars 10th Convocation CHARUSAT</a> | <a href="https://charusat.ac.in/commencement2020/" target="_blank">Commencement Program for B. Tech 1st Semester Students (2020-21)</a> |  |<a href="https://rb.gy/9p6hul" target="_blank">Online Quiz on Physics,Chemistry and Maths for JEE Aspirants</a> | <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3QZeAvfyT1C0Y7RyD4rCIoBD8n4QhCpiNF-s4dYe7Gt3wQw/viewform" target="_blank">GUJCET 2020 Online Quiz Contest</a> | <a href="https://rb.gy/9p6hul" target="_blank"><img src="/images/JEE.jpg" width="150%"></a>  <a href="http://117.239.83.200:1010/OnlineJobPortal/Home.aspx" target="_blank">CHARUSAT Recruitment - Apply Now</a> |
-            </span>-->
+            </span>
          </div>
       </div>
       <!-- Modal Admission Form -->
@@ -224,7 +318,7 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
          </div>
       </div>
       <!-- modal -->
-      <!-- Modal Admission Form -->
+      <!-- Modal Admission Process -->
       <div class="modal right fade" id="myModalProcess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2">
          <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -238,44 +332,24 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
             </div>
          </div>
       </div>
-      <!-- modal -->
-      <!-- Modal Admission Form -->
-     <!-- <div class="modal right fade" id="myModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2">
-         <div class="modal-dialog" role="document">
-            <div class="modal-content">
-               <div class="modal-header">
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                  <h4 class="modal-title" id="myModalLabel2" style="text-align:center">Admission Form </h4>
-               </div>
-               <div class="modal-body">
-                  <div> <img src="https://via.placeholder.com/300.png/09f/fff"></div>
+      
+      <!-- 17th GUJSTATE CONPHYCS 2026 Conference Banner Popup Modal -->
+      <div id="modal-conphycs" class="modal-ann" style="display:none;"> 
+         <div class="modal-ann-backdrop"></div>
+         <div class="modal-ann-dialog">
+            <button type="button" class="modal-ann-close" id="btn-close-conphycs" title="Close Popup">&times;</button>
+            <div class="modal-ann-body">
+               <a href="conphycs.html" title="Click to view 17th GUJSTATE CONPHYCS 2026 details">
+                  <img src="images/conphycs/brochure_page_1.jpg" alt="17th GUJSTATE CONPHYCS 2026 Banner">
+               </a>
+               <div class="modal-ann-footer">
+                  <a href="conphycs.html" class="modal-ann-btn">
+                     <i class="fa fa-arrow-circle-right"></i> Explore Conference Details & Register
+                  </a>
                </div>
             </div>
          </div>
       </div>
-      <div id="modal-ann" class="modal-ann"> 
-        <div class="modal-content">
-            <img src="./images/common/MPT Admission Process 2026-27.jpg" alt="popup">
-            <a href="./files/MPT_Admission_2026.pdf" target="_blank"
-            style="display:inline-block;
-                  padding:12px 28px;
-                  background-color:#007bff;
-                  color:#fff;
-                  text-decoration:none;
-                  font-size:18px;
-                  font-weight:bold;
-                  border-radius:8px;
-                  text-align:center;
-                  margin:20px auto;
-                  display:block;
-                  width:fit-content;
-                  box-shadow:0 4px 8px rgba(0,0,0,0.2);
-                  transition:all 0.3s ease;">
-            More Info
-         </a>
-            
-        </div>
-      </div>   --> 
       <!-- modal -->
       <!-- Admission Button-->
       <!--<div id="mySidenav" class="sidenav">
@@ -296,24 +370,8 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
                   </div>
                   <div class="col-sm-6 col-xs-12 header-top-right">
                      <ul class="list-unstyled" style="padding:6px;">
-                        <!--
-                           <li>
-                               <a class="admission" 
-                               href="https://charusat-admissions.extraaedge.com/" id="application-form" >
-                               <span class="blink" style="color:#fec722;">Admission Application Form</span></a>
-                           </li>
-                           -->
-                        <!--<li><a href="http://117.239.83.200:1010/" target="_blank" ><i class="fa fa-rupee top-icon"></i>Pay Fees</a></li>
-                           <li><a href="http://117.239.83.200:1010/Othpaymentapp/" target="_blank" ><i class="fa fa-address-card top-icon"></i>Online Transcript</a></li>
-                           <li><a href="http://117.239.83.200:2020/" target="_blank" ><i class="fa fa-calendar top-icon"></i>Uni. Results</a></li>
-                           <li><a href="/Downloads" target="_blank" ><i class="fa fa-download top-icon"></i>Downloads</a></li>
-                        <li style="color:#fff;"><a href="./files/Physio leaflet 2025-26.pdf" target="_blank" ><i class="fa fa-user top-icon"></i>Programme Flyer</a></li>
-                        <li style="color:#fff;"><a href="./files/BPT FAQ 2025-26 (Revised).pdf" target="_blank" ><i class="fa fa-user top-icon"></i>BPT FAQs</a></li>
-                        <li style="color:#fff;"><a href="./files/FAQ MPT 2025-26.pdf" target="_blank" ><i class="fa fa-user top-icon"></i>MPT FAQs</a></li>-->
-                        
-                        
-                        <!-- <li style="color:#fff;"><a href="/arip/feedback_report.html" ><i class="fa fa-globe top-icon"></i>IQAC</a></li> -->
-                        <!--<li><a href="/arip/feedback_report.html">NIRF</a></li>-->
+                        <li style="color:#fff;"><a href="files/conphycs/17th-GUJSTATE-CONPHYCS-2026-BROCHURE.pdf" target="_blank"><i class="fa fa-bullhorn top-icon"></i> CONPHYCS 2026</a></li>
+                        <li style="color:#fff;"><a href="files/ARIP MPT Admission 2026.pdf" target="_blank"><i class="fa fa-graduation-cap top-icon"></i> MPT Admission 2026</a></li>
                      </ul>
                   </div>
                </div>
@@ -338,6 +396,24 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
                      <ul class="nav navbar-nav pull-right">
 
                         <li class="active"><a data-scroll="" href="index.html">Home</a></li>
+                        
+                        <!-- CONPHYCS 2026 Menu -->
+                        <li class="dropdown-conphycs">
+                           <a data-scroll="" href="conphycs.html" style="color:#f48220; font-weight:700;">
+                              CONPHYCS 2026 <span class="blink" style="background:#f48220; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:2px;">NEW</span>
+                           </a>
+                           <ul class="list-unstyled dropdown">
+                              <li><a href="conphycs.html#ABOUT">About Conference</a></li>
+                              <li><a href="conphycs.html#THEMES">Themes & Sub-themes</a></li>
+                              <li><a href="conphycs.html#SCIENTIFIC">Call for Abstracts</a></li>
+                              <li><a href="conphycs.html#REGISTRATION">Registration Fee Details</a></li>
+                              <li><a href="conphycs.html#EVENTS">Cultural & Sports Events</a></li>
+                              <li><a href="conphycs.html#AWARDS">Awards Framework</a></li>
+                              <li><a href="conphycs.html#COMMITTEE">Organizing Committee</a></li>
+                              <li><a href="conphycs.html#TRAVEL">Travel & Venue</a></li>
+                              <li><a href="files/conphycs/17th-GUJSTATE-CONPHYCS-2026-BROCHURE.pdf" target="_blank">Download Brochure</a></li>
+                           </ul>
+                        </li>
                        
                          <li><a data-scroll="" href="https://admission.charusat.ac.in" target="_blank">Admission</a></li>
                         <li>
@@ -2198,16 +2274,30 @@ box-shadow:0 20px 60px rgba(2,6,23,0.7);
          s.type="text/javascript"; s.async=true; s.src="https://widgets.nopaperforms.com/emwgts.js";
          document.body.appendChild(s);
          $(document).ready(function () {
-            // Show the modal on page load
-            $('#modal-ann').show();
+             // Show conference modal on page load
+             setTimeout(function() {
+                $('#modal-conphycs').fadeIn(350);
+             }, 400);
 
-            // Hide the modal when clicking outside the image
-            $(document).on('click', function (event) {
-               if (!$(event.target).closest('.modal-content').length) {
-                     $('#modal-ann').hide();
-               }
-            });
-         });
+             // Hide modal on close button click
+             $('#btn-close-conphycs').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $('#modal-conphycs').fadeOut(250);
+             });
+
+             // Hide modal when clicking on the backdrop
+             $('#modal-conphycs .modal-ann-backdrop').on('click', function () {
+                $('#modal-conphycs').fadeOut(250);
+             });
+
+             // Close modal on Escape key
+             $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' || e.keyCode === 27) {
+                   $('#modal-conphycs').fadeOut(250);
+                }
+             });
+          });
 
          (function(){
 const CHANGE_MS = 3500;
